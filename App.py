@@ -2,7 +2,7 @@ import os
 import hmac
 from datetime import timedelta
 from dotenv import load_dotenv
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, render_template
 from flask_mysqldb import MySQL
 from flask_jwt_extended import (
     JWTManager,
@@ -29,9 +29,7 @@ jwt = JWTManager(app)
 
 @app.route('/')
 def inicio():
-    return jsonify({
-        "mensaje": "API Lavanderia funcionando"
-    })
+    return render_template('index.html')
 
 
 # LOGIN Y GENERACION DE TOKEN
