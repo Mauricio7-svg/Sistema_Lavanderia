@@ -1,17 +1,39 @@
-:root {
-    --azul: #1d70a2;
-    --fondo: #f3f8fb;
-  }
-  
-  body { background: var(--fondo); }
-  
-  .card {
-    border: 0;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
-  }
-  
-  th { background: var(--azul) !important; color: #fff; }
-  
-  .btn-primary { background: var(--azul); border-color: var(--azul); }
-  tbody tr:hover > * { background-color: #e3f1f7 !important; }
+h1 {
+    color: var(--azul);
+    font-weight: 700;
+}
+
+.nav-tabs .nav-link {
+    color: var(--azul);
+}
+
+.nav-tabs .nav-link.active {
+    color: var(--azul);
+    font-weight: 600;
+}
+
+.table {
+    vertical-align: middle;
+}
+
+#panelSistema {
+    margin-top: 20px;
+}
+
+.card h5 {
+    color: var(--azul);
+    font-weight: 600;
+}
+
+.form-control,
+.form-select {
+    border-radius: 7px;
+}
+
+.btn {
+    border-radius: 7px;
+}
+
+.table td {
+    vertical-align: middle;
+}
