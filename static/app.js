@@ -41,6 +41,7 @@ async function iniciarSesion() {
         tokenJWT = data.token;
 
         estado.textContent = "Sesión iniciada correctamente";
+        document.getElementById("pantallaLogin").classList.add("d-none");
         document.getElementById("panelSistema").classList.remove("d-none");
 
         await cargarTodo();
@@ -55,6 +56,7 @@ async function iniciarSesion() {
 function cerrarSesion() {
     tokenJWT = "";
     document.getElementById("panelSistema").classList.add("d-none");
+    document.getElementById("pantallaLogin").classList.remove("d-none");
     document.getElementById("estadoLogin").textContent = "Sesión cerrada";
 }
 

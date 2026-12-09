@@ -1,39 +1,81 @@
-h1 {
-    color: var(--azul);
-    font-weight: 700;
+:root {
+    --marino: #12355b;
+    --agua: #2bb3c0;
+    --agua-oscuro: #1d8f9a;
+    --fondo: #eef5f7;
+    --texto: #1f2a37;
 }
 
-.nav-tabs .nav-link {
-    color: var(--azul);
+body {
+    font-family: "Manrope", system-ui, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
 }
 
-.nav-tabs .nav-link.active {
-    color: var(--azul);
-    font-weight: 600;
+/* Login */
+.login-fondo {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    background: radial-gradient(circle at 20% 20%, #d7f1f4, transparent 45%), var(--marino);
 }
-
-.table {
-    vertical-align: middle;
+.login-card {
+    width: 100%;
+    max-width: 380px;
+    background: #fff;
+    border-radius: 18px;
+    padding: 2.5rem 2rem;
+    box-shadow: 0 20px 50px rgba(18, 53, 91, .35);
+    animation: aparecer .5s ease-out;
 }
+.marca { font-weight: 800; font-size: 1.25rem; color: var(--marino); }
+.marca i { color: var(--agua); }
 
-#panelSistema {
-    margin-top: 20px;
+/* Barra de navegacion */
+.barra { background: var(--marino); }
+.barra .marca { color: #fff; }
+.barra .nav-link {
+    color: rgba(255, 255, 255, .75);
+    border-radius: 8px;
+    padding: .45rem .9rem !important;
+    transition: background .2s, color .2s;
 }
+.barra .nav-link:hover { color: #fff; background: rgba(255, 255, 255, .08); }
+.barra .nav-link.active { color: #fff; background: var(--agua); }
 
-.card h5 {
-    color: var(--azul);
-    font-weight: 600;
+/* Tarjetas de resumen */
+.stat {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: #fff;
+    border-radius: 14px;
+    padding: 1.25rem;
+    border-left: 5px solid var(--agua);
+    animation: aparecer .5s ease-out both;
 }
+.col-md-4:nth-child(2) .stat { animation-delay: .08s; }
+.col-md-4:nth-child(3) .stat { animation-delay: .16s; }
+.stat i { font-size: 1.8rem; color: var(--agua-oscuro); }
+.stat span { display: block; color: #6b7785; font-size: .9rem; }
+.stat strong { font-size: 1.6rem; color: var(--marino); }
 
-.form-control,
-.form-select {
-    border-radius: 7px;
+/* Tarjetas y tablas */
+.tarjeta { border: 0; border-radius: 14px; box-shadow: 0 2px 10px rgba(18, 53, 91, .06); }
+.tarjeta h5 { color: var(--marino); font-weight: 700; margin-bottom: 1rem; }
+.table thead th { background: #f3f8fa; color: #5b6b7a; font-weight: 600; border-bottom: 0; }
+.table-hover tbody tr { transition: background .15s; }
+
+.form-control, .form-select, .btn { border-radius: 9px; }
+.form-control:focus, .form-select:focus { border-color: var(--agua); box-shadow: 0 0 0 .2rem rgba(43, 179, 192, .25); }
+.btn-primary, .btn-primario { background: var(--marino); border-color: var(--marino); color: #fff; }
+.btn-primary:hover, .btn-primario:hover { background: var(--agua-oscuro); border-color: var(--agua-oscuro); color: #fff; }
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
 }
-
-.btn {
-    border-radius: 7px;
-}
-
-.table td {
-    vertical-align: middle;
+@media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
 }
