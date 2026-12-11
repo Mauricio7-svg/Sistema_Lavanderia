@@ -17,3 +17,9 @@ Aplicación web desarrollada con **Flask** (API REST), **MariaDB / MySQL** (XAMP
 4. Instalar dependencias:
    ```bash
    pip install -r requirements.txt
+   ```
+5. Ejecutar el servidor:
+   ```bash
+   python App.py
+   ```
+6. Abrir en el navegador: http://127.0.0.1:5000
